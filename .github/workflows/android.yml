@@ -34,11 +34,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK kur
-        uses: android-actions/setup-android@v3
-
+      # GitHub'ın ubuntu-latest imajında Android SDK ve cmdline-tools hazır gelir;
+      # android-actions/setup-android artık kaldırılmış "tools" paketini istediği için kullanılmıyor.
       - name: SDK 35 ve build-tools kur
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           yes | sdkmanager --licenses > /dev/null || true
 
