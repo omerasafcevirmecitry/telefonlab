@@ -1,0 +1,48 @@
+name: Windows derlemesi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'telefon-lab/**'
+      - '.github/workflows/windows.yml'
+  pull_request:
+    paths:
+      - 'telefon-lab/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: TelefonLab.exe derle
+    runs-on: windows-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: .NET 8 kur
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Bağımlılıkları geri yükle
+        run: dotnet restore telefon-lab/TelefonLab.csproj
+
+      - name: Derle
+        run: dotnet build telefon-lab/TelefonLab.csproj -c Release --no-restore -p:EnableWindowsTargeting=true
+
+      - name: Tek dosyalık EXE üret
+        run: >
+          dotnet publish telefon-lab/TelefonLab.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=None -p:DebugSymbols=false
+          -o publish/TelefonLab-Windows
+
+      - name: EXE'yi artifact olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: TelefonLab-win-x64
+          path: publish/TelefonLab-Windows/TelefonLab.exe
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,70 @@
+name: Android derlemesi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'telefonlab-os/**'
+      - 'app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'telefonlab-os/**'
+      - 'app/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
+jobs:
+  build:
+    name: APK'ları derle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: JDK 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v3
+
+      - name: SDK 35 ve build-tools kur
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses > /dev/null || true
+
+      - name: Gradle 8.9 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: TelefonLab OS (launcher) derle
+        run: gradle -p telefonlab-os assembleDebug --no-daemon --stacktrace
+
+      - name: SesKaydedici derle
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Launcher APK'sını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: TelefonLabOS-debug-apk
+          path: telefonlab-os/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: SesKaydedici APK'sını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: SesKaydedici-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
