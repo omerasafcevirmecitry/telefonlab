@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ses Kaydedici</string>
+    <string name="subtitle">Sesini kaydet, daha sonra buradan dinle.</string>
+    <string name="ready">Hazır</string>
+    <string name="initial_time">00:00</string>
+    <string name="start_recording">Kaydı başlat</string>
+    <string name="stop_recording">Kaydı durdur</string>
+    <string name="recordings">KAYITLAR</string>
+    <string name="empty_recordings">Henüz kayıt yok.\nİlk kaydını başlatmak için yukarıdaki düğmeye dokun.</string>
+    <string name="storage_note">Kayıtlar: Müzik/SesKaydedici\nİnternete gönderilmez; uygulama kaldırılsa da dosyalar kalır.</string>
+    <string name="listen">Dinle</string>
+    <string name="stop_playback">Durdur</string>
+    <string name="delete_recording">Kaydı sil</string>
+    <string name="recording_channel">Ses kaydı</string>
+    <string name="recording_notification_title">Ses kaydediliyor</string>
+    <string name="recording_notification_text">Durdurmak için bildirime dokun veya uygulamayı aç.</string>
+    <string name="notification_stop">Durdur</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="privacy_policy_title">Gizlilik Politikası</string>
+    <string name="close">Kapat</string>
+    <string name="storage_permission_needed">Kayıtları görmek için telefon depolamasına erişim izni gerekli.</string>
+    <string name="storage_permission_explanation">Android 9 ve öncesinde kayıtları telefonun ortak depolamasına kaydetmek için depolama izni vermelisin.</string>
+    <string name="microphone_permission_explanation">Ses kaydı için mikrofon izni vermelisin. İzni uygulama ayarlarından da açabilirsin.</string>
+    <string name="privacy_policy_text">Son güncelleme: 20 Kasım 2026\n\n1. Toplanan veriler\nSes Kaydedici, yalnızca sen kaydı başlattığında mikrofondan alınan sesi ve kayıt dosyasının adı, tarihi ve boyutu gibi temel dosya bilgilerini işler. Hesap açmanı istemez; reklam, analiz veya takip aracı içermez.\n\n2. Kayıtların saklanması\nKayıtlar telefonunun Müzik/SesKaydedici klasörüne kaydedilir. Önceki sürümde uygulamaya özel alanda bulunan kayıtlar da bu klasöre aktarılır. Kayıtlar telefonunun kullanılabilir depolama alanını kullanır.\n\n3. İnternet ve üçüncü taraflar\nUygulamanın internet erişim izni yoktur. Ses kayıtlarını veya diğer verileri kendi sunucularına ya da üçüncü taraflara göndermez, satmaz ve paylaşmaz. Bulut yedekleme veya çevrimiçi senkronizasyon yapmaz.\n\n4. İzinler\nMikrofon izni yalnızca ses kaydetmek için kullanılır. Bildirim izni, devam eden kaydı göstermek ve kaydı durdurabilmek içindir. Android 9 ve önceki sürümlerde depolama izni, kayıtları ortak telefon depolamasına yazmak ve oradan okumak için gereklidir. Daha yeni Android sürümlerinde genel depolama izni istenmez.\n\n5. Dosyalarına erişim\nKayıtlar ortak telefon depolamasında olduğundan dosya yöneticisi ve cihazında medya erişimi olan diğer uygulamalar bu dosyalara erişebilir. Hassas kayıtlar için cihaz kilit ekranını ve telefonunun güvenlik ayarlarını kullanmalısın.\n\n6. Saklama ve silme\nKayıtları uygulamadan veya dosya yöneticisinden silebilirsin. Uygulamadan silinen kayıt kalıcı olarak kaldırılır. Uygulamayı kaldırmak ortak klasördeki kayıtları silmez; bu dosyalar telefonunda kalır.\n\n7. Politika değişiklikleri\nUygulamanın veri kullanımını değiştiren bir güncelleme olursa bu metin uygulama içinde güncellenir. Bu politika, uygulamanın mevcut sürümündeki davranışını açıklar.</string>
+</resources>

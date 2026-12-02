@@ -1,0 +1,21 @@
+.gradle/
+.tooling/
+local.properties
+**/build/
+*.iml
+.idea/
+.DS_Store
+
+# .NET derleme ciktilari
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Buyuk (100 MB uzeri) yayin paketi: GitHub Releases'e yuklenir, depoya girmez
+artifacts/TelefonLab-Windows/
+*.exe.bak
+
+# Gecici test/calisma dosyalari
+*.log
+TelefonLab-OS-Ekran.png

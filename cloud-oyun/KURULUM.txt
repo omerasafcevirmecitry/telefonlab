@@ -1,0 +1,57 @@
+CLOUD OYUN - WINDOWS 11 / ANDROID / TAILSCALE
+=============================================
+
+Bu paket oyun akışı için Sunshine, Android istemcisi için Moonlight kullanır.
+Oyunlar senin PC'nde çalışır. Aynı anda bir aktif oyun oturumu önerilir.
+
+GÜVENLİK
+- Yalnızca güvendiğin kişileri eşleştir. Moonlight kullanıcısı yayın sırasında
+  klavye ve fareyi kontrol edebilir; oyun listesi bir Windows sandbox'ı değildir.
+- PC'ndeki kişisel dosyaları ve mağaza hesaplarını ayrı bir Windows kullanıcı
+  hesabıyla koruman önerilir.
+- Sunshine/Tailscale dışında RDP veya bağlantı noktası yönlendirmesi açma.
+- Yalnızca sahip olduğun ve kullanım koşulları bu şekilde oynatılmaya izin veren
+  oyunları paylaş. Bazı çevrimiçi oyunların hesap paylaşımı ve anti-cheat kuralları
+  uzaktan oynatmayı veya farklı kişilerin kullanımını kısıtlayabilir.
+
+PC KURULUMU
+1. Bu klasörü PC'ne kopyala.
+2. Kurulumu-Baslat.bat dosyasına çift tıkla ve Windows yönetici onayını ver.
+3. Betik Tailscale ve Sunshine'ı winget ile kurar, Steam ve Epic oyunlarını algılar.
+4. Tailscale giriş bağlantısı çıkarsa tarayıcıda aç ve giriş yap.
+5. PC'nde https://localhost:47990 adresini aç. Sertifika uyarısı Sunshine'ın
+   yerel, kendinden imzalı sertifikasından kaynaklanır. Yönetici hesabı oluştur.
+6. Betiğin gösterdiği 100.x.x.x Tailscale adresini not et.
+
+ANDROID KURULUMU
+1. Google Play'den Tailscale ve Moonlight Game Streaming uygulamalarını kur:
+   https://play.google.com/store/apps/details?id=com.tailscale.ipn
+   https://play.google.com/store/apps/details?id=com.limelight
+2. Kullanıcıyı Tailscale tailnet'ine davet et veya Tailscale yönetim panelinden
+   yalnızca bu PC'yi kullanıcıyla paylaş. Kendi telefonunda aynı hesabı kullanabilirsin.
+3. Android'de Tailscale'i aç ve bağlan.
+4. Moonlight'ta + düğmesine dokun, PC'nin 100.x.x.x adresini gir.
+5. PC'yi seçince çıkan PIN'i PC'ndeki Sunshine sayfasının PIN bölümüne yaz.
+6. Eşleşen PC'yi aç; Steam ve Epic oyunları listede görünür. Oyuna dokunarak başlat.
+7. Moonlight ayarlarında başlangıç için 1080p / 60 FPS seç. Mobil veride daha düşük
+   bit hızı gerekebilir. Bluetooth kumanda desteklenir; dokunmatik kontroller oyunun
+   türüne göre yeterli olmayabilir.
+
+YENİ OYUN EKLEYİNCE
+Yönetici PowerShell penceresinde bu klasöre girip şunu çalıştır:
+  powershell.exe -ExecutionPolicy Bypass -File .\Kutuphaneyi-Guncelle.ps1
+Mevcut özel Sunshine uygulamaların korunur. Otomatik oyun kayıtları yenilenir.
+apps.json dosyasının yedeği apps.json.cloud-oyun-backup adıyla alınır.
+
+SORUN GİDERME
+- PC uykudayken yayın yapılamaz; PC'yi açık ve oturum açık durumda tut.
+- PC ve telefon Tailscale'de çevrimiçi görünmelidir.
+- Sunshine web arayüzündeki Troubleshooting bölümünden yayın/ekran kartı hatalarını
+  kontrol et. GPU sürücüsünü üreticinin güncel sürümüyle güncelle.
+- Oyun açılmazsa ilgili mağaza istemcisinin PC'de açık ve oturumunun açık olduğunu
+  kontrol et. İlk açılışta çıkan mağaza/oyun izin pencerelerini PC'den onayla.
+- Tailscale doğrudan bağlantı kuramazsa DERP üzerinden aktarım gecikmeyi artırabilir.
+
+Kaynaklar: https://docs.lizardbyte.dev/projects/sunshine/
+           https://moonlight-stream.org/
+           https://tailscale.com/kb/
