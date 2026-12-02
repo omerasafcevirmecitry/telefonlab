@@ -34,13 +34,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # GitHub'ın ubuntu-latest imajında Android SDK ve cmdline-tools hazır gelir;
-      # android-actions/setup-android artık kaldırılmış "tools" paketini istediği için kullanılmıyor.
+      # Runner imajinda Android SDK hazir ama cmdline-tools PATH'e ekli olmayabiliyor;
+      # android-actions/setup-android ise artik kaldirilmis "tools" paketini istedigi icin kullanilmiyor.
       - name: SDK 35 ve build-tools kur
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          yes | sdkmanager --licenses > /dev/null || true
+          SDKM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1)"
+          if [ -z "$SDKM" ]; then
+            echo "::error::sdkmanager bulunamadi. ANDROID_HOME icerigi:"
+            ls -la "$ANDROID_HOME" || true
+            exit 1
+          fi
+          echo "sdkmanager: $SDKM"
+          "$SDKM" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | "$SDKM" --licenses > /dev/null || true
 
       - name: Gradle 8.9 kur
         uses: gradle/actions/setup-gradle@v4
